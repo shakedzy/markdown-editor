@@ -10,7 +10,6 @@ on:
 
 permissions:
   contents: write
-  id-token: write
 
 jobs:
   validate:
@@ -30,7 +29,7 @@ jobs:
   build-macos:
     name: Build macOS (arm64)
     needs: validate
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -40,14 +39,6 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx electron-builder --mac --arm64 --publish never
-      - uses: jfrog/fly-action@v1
-      - name: Upload to JFrog Fly
-        uses: jfrog/fly-action/upload@v1
-        with:
-          name: mditor
-          version: ${{ inputs.version }}
-          files: |
-            dist/*.dmg
       - uses: actions/upload-artifact@v6
         with:
           name: macos-binaries
@@ -67,14 +58,6 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx electron-builder --win --x64 --publish never
-      - uses: jfrog/fly-action@v1
-      - name: Upload to JFrog Fly
-        uses: jfrog/fly-action/upload@v1
-        with:
-          name: mditor
-          version: ${{ inputs.version }}
-          files: |
-            dist/*.exe
       - uses: actions/upload-artifact@v6
         with:
           name: windows-binaries
@@ -94,16 +77,6 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx electron-builder --linux --x64 --publish never
-      - uses: jfrog/fly-action@v1
-      - name: Upload to JFrog Fly
-        uses: jfrog/fly-action/upload@v1
-        with:
-          name: mditor
-          version: ${{ inputs.version }}
-          files: |
-            dist/*.AppImage
-            dist/*.deb
-            dist/*.rpm
       - uses: actions/upload-artifact@v6
         with:
           name: linux-binaries

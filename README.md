@@ -193,7 +193,6 @@ The renderer is sandboxed with `contextIsolation: true` and `sandbox: true`. All
 4. Enter the same version in the `version` input. The workflow:
    - Validates the input matches `package.json` (fails fast on mismatch).
    - Builds the macOS DMG, Windows NSIS installer, and Linux AppImage/deb/rpm in parallel.
-   - Uploads each artifact to **JFrog Fly** under `mditor/<version>/<filename>`.
    - Creates a **draft** GitHub release with all artifacts attached, ready for review.
 
 The draft release is intentionally not published automatically — review the artifacts, edit the notes, then publish from the GitHub UI when ready.
