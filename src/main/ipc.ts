@@ -19,6 +19,7 @@ import {
   LinkDirEntry,
 } from '../shared/types';
 import { MARKDOWN_EXTENSIONS } from '../shared/fileTypes';
+import { PDF_PAGE } from '../shared/pdfPage';
 import { readAssetDataUrl } from './assets';
 import { importAssets } from './importAssets';
 import { pathsExist } from './pathsExist';
@@ -222,8 +223,13 @@ export function registerIpcHandlers(): void {
 
         const data = await pdfWin.webContents.printToPDF({
           printBackground: true,
-          pageSize: 'A4',
-          margins: { top: 0.5, bottom: 0.5, left: 0.5, right: 0.5 },
+          pageSize: PDF_PAGE.size,
+          margins: {
+            top: PDF_PAGE.marginInches,
+            bottom: PDF_PAGE.marginInches,
+            left: PDF_PAGE.marginInches,
+            right: PDF_PAGE.marginInches,
+          },
         });
         await fs.writeFile(target, data);
         return { path: target };

@@ -124,6 +124,16 @@
   font-weight: 600;
 }
 
+/* A table too wide for the PDF page (see fitTables). */
+.preview table.fit-page {
+  font-size: 0.85em;
+}
+
+.preview table.fit-page th,
+.preview table.fit-page td {
+  padding: 4px 6px;
+}
+
 .preview hr {
   border: none;
   border-top: 1px solid var(--color-border);

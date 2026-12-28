@@ -24,6 +24,8 @@ import {
   styleElementText,
 } from './exportHtml';
 import { displayName } from './fileName';
+import { PDF_TEXT_WIDTH } from '../shared/pdfPage';
+import { fitTables } from './fitTables';
 import { diagramDrawing, renderMermaid } from './mermaid';
 
 /**
@@ -69,7 +71,7 @@ function collectStyles(serialize: (rule: CSSRule) => string = (rule) => rule.css
 // long code lines, and keep blocks from splitting awkwardly across pages.
 const PRINT_OVERRIDES = `
 html, body { height: auto !important; overflow: visible !important; margin: 0; padding: 0; background: #ffffff !important; }
-.preview { flex: none !important; height: auto !important; min-height: 0 !important; overflow: visible !important; padding: 0 !important; }
+.preview { flex: none !important; height: auto !important; min-height: 0 !important; overflow: visible !important; padding: 0 !important; overflow-wrap: break-word; }
 .preview pre { white-space: pre-wrap; word-wrap: break-word; }
 .preview pre, .preview table, .preview img, .preview blockquote, .preview .mermaid-rendered, .preview .katex-display { break-inside: avoid; }
 .preview h1, .preview h2, .preview h3, .preview h4, .preview h5, .preview h6 { break-after: avoid; }
@@ -429,6 +431,8 @@ export async function exportPreviewToPdf(
   filePath: string | null,
 ): Promise<{ path: string } | null> {
   const content = clonePreview(host);
+  // Before the media moves: measured with the URLs the preview has loaded.
+  fitTables(content, PDF_TEXT_WIDTH);
   const media = `mditor://pdf-${crypto.randomUUID()}`;
   moveLocalMedia(content, media);
   const math = content.querySelector('.katex') !== null;
