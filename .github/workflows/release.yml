@@ -29,7 +29,8 @@ jobs:
   build-macos:
     name: Build macOS (arm64)
     needs: validate
-    runs-on: macos-15
+    # An Intel host, building for arm64: arm64 runners often can't be acquired.
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
