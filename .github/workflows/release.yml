@@ -67,7 +67,8 @@ jobs:
   build-linux:
     name: Build Linux (x64)
     needs: validate
-    runs-on: ubuntu-latest
+    # rpmbuild on newer Ubuntu fails with electron-builder's bundled fpm.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
